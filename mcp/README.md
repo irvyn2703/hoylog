@@ -6,21 +6,18 @@ Servidor MCP de [Hoylog](https://irvyn2703.github.io/hoylog/). Tools: `log_progr
 
 Hace falta **Node 22 o superior**. En una terminal: `node -v`.
 
-## Cursor / Claude Desktop
+## Cursor
 
-En `mcp.json` (Cursor: `~/.cursor/mcp.json`; Claude: `claude_desktop_config.json`):
+El servidor es un endpoint. En `~/.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "hoylog": {
-      "command": "npx",
-      "args": ["-y", "hoylog-mcp"],
-      "env": {
-        "SUPABASE_URL": "https://vgnfgynqlcghduxxctpg.supabase.co",
-        "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZnbmZneW5xbGNnaGR1eHhjdHBnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc4NjQ4NzYsImV4cCI6MjEwMzQ0MDg3Nn0.4J2cab57sGUV74i8FHJLqtv4qF3iWRELb60T3gHXShg",
-        "HOYLOG_TOKEN": "hyl_…",
-        "TZ": "America/Mexico_City"
+      "url": "https://vgnfgynqlcghduxxctpg.supabase.co/functions/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer hyl_…",
+        "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZnbmZneW5xbGNnaGR1eHhjdHBnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc4NjQ4NzYsImV4cCI6MjEwMzQ0MDg3Nn0.4J2cab57sGUV74i8FHJLqtv4qF3iWRELb60T3gHXShg"
       }
     }
   }
@@ -29,5 +26,6 @@ En `mcp.json` (Cursor: `~/.cursor/mcp.json`; Claude: `claude_desktop_config.json
 
 1. Entra a https://irvyn2703.github.io/hoylog/ y crea un token en **MCP**.
 2. Sustituye `hyl_…` por ese token.
+3. Recarga la ventana de Cursor para que tome la URL.
 
-Si Claude Desktop arranca un Node viejo (error `Headers is not defined`), no uses `npx` a secas. En tu máquina corre `which node` y `dirname "$(which npx)"` con Node 22+ activo, y pon esa ruta de **tu** `npx` en `command` y su carpeta `bin` en `env.PATH`.
+La `apikey` es la anon key pública del proyecto. El token de Hoylog va en `Authorization`.
