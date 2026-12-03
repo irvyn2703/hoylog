@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { NavLink, Route, Routes, useNavigate } from "react-router-dom";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { supabase } from "./lib/supabase";
+import { toggleTheme } from "./theme";
 import {
   isoWeekInfo,
   periodDates,
@@ -33,6 +34,9 @@ function stickyTilt(id) {
 
 export default function App() {
   const [session, setSession] = useState(undefined);
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || "light",
+  );
 
   useEffect(() => {
     supabase.auth
@@ -63,6 +67,13 @@ export default function App() {
             </NavLink>
             <NavLink to="/notas">Notas</NavLink>
             <NavLink to="/mcp">MCP</NavLink>
+            <button
+              className="ghost"
+              type="button"
+              onClick={() => setTheme(toggleTheme())}
+            >
+              {theme === "dark" ? "Claro" : "Oscuro"}
+            </button>
             <button
               className="ghost"
               type="button"
