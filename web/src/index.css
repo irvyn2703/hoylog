@@ -1,12 +1,26 @@
 :root {
+  color-scheme: light;
   --board: #dfe8ee;
   --board-edge: #9eb0bc;
   --ink: #1c2834;
+  --note: #1c2834;
+  --note-muted: #5a6b78;
   --muted: #5a6b78;
   --marker: #1f6f8b;
   --red-marker: #c44536;
   --tape: #f4e4b8;
   --paper: #fffdf7;
+  --field: #fff;
+  --line: #d7dee4;
+  --room: #c9d5de;
+  --room-top: #cfdbe3;
+  --room-bottom: #d4e0e8;
+  --board-top: #f4f8fa;
+  --board-bottom: #e7eef3;
+  --board-inset: #f7fbfe;
+  --board-lip: #8fa3b0;
+  --grid: rgba(31, 111, 139, 0.05);
+  --rule: rgba(31, 111, 139, 0.28);
   --yellow: #ffe56b;
   --pink: #ffb4c8;
   --mint: #b8e0d2;
@@ -22,7 +36,7 @@ body {
   margin: 0;
   font-family: var(--sans);
   color: var(--ink);
-  background: #c9d5de;
+  background: var(--room);
 }
 
 button, input, textarea {
@@ -34,7 +48,7 @@ button, input, textarea {
   padding: 16px 16px 88px;
   background:
     radial-gradient(circle at 12% 8%, rgba(255,255,255,0.55), transparent 28%),
-    linear-gradient(180deg, #cfdbe3 0%, var(--board) 40%, #d4e0e8 100%);
+    linear-gradient(180deg, var(--room-top) 0%, var(--board) 40%, var(--room-bottom) 100%);
   animation: room-light 8s ease-in-out infinite;
 }
 
@@ -43,13 +57,13 @@ button, input, textarea {
   margin: 0 auto;
   min-height: calc(100vh - 32px);
   background:
-    linear-gradient(rgba(31, 111, 139, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(31, 111, 139, 0.05) 1px, transparent 1px),
-    linear-gradient(180deg, #f4f8fa, #e7eef3);
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(180deg, var(--board-top), var(--board-bottom));
   background-size: 28px 28px, 28px 28px, auto;
   border: 10px solid var(--board-edge);
   border-radius: 4px;
-  box-shadow: inset 0 0 0 3px #f7fbfe, 0 18px 0 #8fa3b0;
+  box-shadow: inset 0 0 0 3px var(--board-inset), 0 18px 0 var(--board-lip);
   padding: 20px 20px 32px;
   position: relative;
   animation: board-in 0.7s cubic-bezier(.2,.8,.2,1) both, grid-drift 48s linear infinite;
@@ -72,7 +86,7 @@ button, input, textarea {
   align-items: center;
   justify-content: space-between;
   padding-bottom: 16px;
-  border-bottom: 2px dashed rgba(31, 111, 139, 0.28);
+  border-bottom: 2px dashed var(--rule);
   margin-bottom: 20px;
 }
 
@@ -145,7 +159,7 @@ button, input, textarea {
 
 .primary {
   background: var(--ink);
-  color: white;
+  color: var(--paper);
   font-weight: 600;
 }
 
@@ -269,7 +283,7 @@ button, input, textarea {
   position: relative;
   padding: 28px 16px 16px;
   min-height: 160px;
-  color: var(--ink);
+  color: var(--note);
   cursor: pointer;
   text-align: left;
   border: 0;
@@ -418,7 +432,7 @@ button, input, textarea {
   display: block;
   margin-top: 12px;
   font-size: 0.75rem;
-  color: var(--muted);
+  color: var(--note-muted);
 }
 
 .empty {
@@ -509,10 +523,11 @@ button, input, textarea {
 
 .sheet textarea, .sheet input, .search {
   width: 100%;
-  border: 2px solid #d7dee4;
+  border: 2px solid var(--line);
   border-radius: 6px;
   padding: 10px;
-  background: white;
+  background: var(--field);
+  color: var(--ink);
 }
 
 .sheet textarea { min-height: 120px; resize: vertical; }
@@ -578,7 +593,7 @@ button, input, textarea {
 }
 
 @media (max-width: 860px) {
-  .board { border-width: 6px; box-shadow: inset 0 0 0 2px #f7fbfe, 0 10px 0 #8fa3b0; }
+  .board { border-width: 6px; box-shadow: inset 0 0 0 2px var(--board-inset), 0 10px 0 var(--board-lip); }
 }
 
 @keyframes pin-in {
@@ -663,4 +678,35 @@ button, input, textarea {
     transition: none !important;
   }
   .sticky, .brand, .nav a.active, .login-card { transform: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --board: #1a242c;
+    --board-edge: #3d4e5c;
+    --ink: #e7eef3;
+    --muted: #a8b6c2;
+    --marker: #8ec8dc;
+    --red-marker: #f0a598;
+    --tape: #cbb98a;
+    --paper: #1e272e;
+    --field: #182128;
+    --line: #3d4c58;
+    --room: #0e1418;
+    --room-top: #121a20;
+    --room-bottom: #0c1216;
+    --board-top: #24303a;
+    --board-bottom: #1b252d;
+    --board-inset: #2c3a46;
+    --board-lip: #0a0e12;
+    --grid: rgba(142, 200, 220, 0.08);
+    --rule: rgba(142, 200, 220, 0.28);
+  }
+
+  .board-shell {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(142, 200, 220, 0.08), transparent 28%),
+      linear-gradient(180deg, var(--room-top) 0%, var(--board) 40%, var(--room-bottom) 100%);
+  }
 }
