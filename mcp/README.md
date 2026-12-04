@@ -17,7 +17,7 @@ El servidor es un endpoint. En `~/.cursor/mcp.json`:
       "url": "https://vgnfgynqlcghduxxctpg.supabase.co/functions/v1/mcp",
       "headers": {
         "Authorization": "Bearer hyl_…",
-        "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZnbmZneW5xbGNnaGR1eHhjdHBnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc4NjQ4NzYsImV4cCI6MjEwMzQ0MDg3Nn0.4J2cab57sGUV74i8FHJLqtv4qF3iWRELb60T3gHXShg"
+        "apikey": "TU_ANON_KEY"
       }
     }
   }

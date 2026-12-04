@@ -55,7 +55,7 @@ Es un endpoint, igual que el de Finloop. Crea el token en la pantalla **MCP** de
   "url": "https://vgnfgynqlcghduxxctpg.supabase.co/functions/v1/mcp",
   "headers": {
     "Authorization": "Bearer hyl_…",
-    "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZnbmZneW5xbGNnaGR1eHhjdHBnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc4NjQ4NzYsImV4cCI6MjEwMzQ0MDg3Nn0.4J2cab57sGUV74i8FHJLqtv4qF3iWRELb60T3gHXShg"
+    "apikey": "TU_ANON_KEY"
   }
 }
 ```
@@ -63,3 +63,7 @@ Es un endpoint, igual que el de Finloop. Crea el token en la pantalla **MCP** de
 ## Modelo
 
 Una tabla `notes`: `type = progress | evergreen`. `occurred_on` solo en avances. Semana/mes se calculan en la UI.
+
+## Licencia
+
+[MIT](LICENSE). El código es libre: puedes usarlo, modificarlo y compartirlo.
